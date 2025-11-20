@@ -1,0 +1,35 @@
+version: '3.9'
+
+services:
+  bancoA:
+    image: bank-node
+    container_name: bancoA
+    ports:
+      - "8081:8081"
+    environment:
+      - SERVER_PORT=8081
+      - BANK_NODEID=1
+      - BANK_ACCOUNTS_FILE=accountsA.csv
+      - BANK_PEERS=http://bancoB:8082,http://bancoC:8083
+
+  bancoB:
+    image: bank-node
+    container_name: bancoB
+    ports:
+      - "8082:8082"
+    environment:
+      - SERVER_PORT=8082
+      - BANK_NODEID=2
+      - BANK_ACCOUNTS_FILE=accountsB.csv
+      - BANK_PEERS=http://bancoA:8081,http://bancoC:8083
+
+  bancoC:
+    image: bank-node
+    container_name: bancoC
+    ports:
+      - "8083:8083"
+    environment:
+      - SERVER_PORT=8083
+      - BANK_NODEID=3
+      - BANK_ACCOUNTS_FILE=accountsC.csv
+      - BANK_PEERS=http://bancoA:8081,http://bancoB:8082

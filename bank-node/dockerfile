@@ -1,0 +1,16 @@
+FROM eclipse-temurin:17-jdk
+
+# Directorio de trabajo dentro del contenedor
+WORKDIR /app
+
+# Copiamos el JAR generado por Maven
+COPY target/bank-node-0.0.1-SNAPSHOT.jar app.jar
+
+# Copiamos los archivos de cuentas al mismo directorio
+COPY accountsA.csv accountsB.csv accountsC.csv ./
+
+# Puerto por defecto (realmente se configura con SERVER_PORT, pero no estorba)
+EXPOSE 8081
+
+# Punto de entrada de la aplicación
+ENTRYPOINT ["java","-jar","app.jar"]

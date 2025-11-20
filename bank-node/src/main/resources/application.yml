@@ -1,0 +1,8 @@
+server:
+  port: 8081
+
+bank:
+  nodeId: 1
+  accounts:
+    file: accountsA.csv 
+  peers: "http://localhost:8082,http://localhost:8083"

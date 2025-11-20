@@ -1,0 +1,4 @@
+idCuenta;idCliente;moneda;saldo
+A-001;CLI-01;PEN;1330.00
+A-003;CLI-02;USD;800.00
+A-002;CLI-01;PEN;590.00
